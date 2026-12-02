@@ -332,6 +332,10 @@ h2.reveal.in{filter:drop-shadow(0 0 18px rgba(255,77,141,.35))}
   box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 26px rgba(255,77,141,.4);transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .4s}
 .wish::after{content:'';position:absolute;left:50%;top:-8px;width:56px;height:16px;margin-left:-28px;background:rgba(243,201,139,.75);transform:rotate(-3deg)}
 .wish.show{opacity:1;transform:translate(-50%,0) scale(1) rotate(-3deg)}
+.wish-send{display:inline-block;margin:0 auto 26px;font-family:var(--ui);font-size:.84rem;font-weight:600;color:#fff;text-decoration:none;padding:9px 18px;border-radius:999px;
+  background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 8px 20px -8px rgba(37,211,102,.7);opacity:0;transform:translateY(8px) scale(.9);transition:opacity .5s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.wish-send.show{opacity:1;transform:none}
+.wish-send[hidden]{display:none}
 .hint{font-family:var(--ui);font-size:.85rem;color:var(--muted);margin:6px 0 26px}
 .jar-lid{width:104px;height:20px;margin:0 auto;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#f6d7a7,#c89155)}
 .jar-neck{width:94px;height:12px;margin:0 auto;background:rgba(255,255,255,.12);border-left:2px solid rgba(255,214,229,.75);border-right:2px solid rgba(255,214,229,.75)}
@@ -570,7 +574,8 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
       <div class="wish" id="wish" aria-live="polite"></div>
       <div class="jar" id="jarBtn" role="button" tabindex="0" aria-label="Pull out a little wish"><div class="jar-lid"></div><div class="jar-neck"></div><div class="jar-body" id="jar"><span class="jar-label">little wishes</span></div></div>
     </div>
-    <p class="tap-note reveal" style="margin:6px auto 26px">tap the jar to pull out a little wish ✨</p>
+    <p class="tap-note reveal" style="margin:6px auto 12px">tap the jar to pull out a little wish ✨</p>
+    <a class="wish-send" id="wishSend" target="_blank" rel="noopener" hidden>send me this wish on WhatsApp 💌</a>
     <div class="prose stagger">
       <p>I'm not asking you to love me back. I'm not asking for promises, or labels, or forever.</p>
       <p>I'm only asking for the small things. A little of your time, your laugh on a random call, your "what are you doing" texts. <strong>Just you, still being around.</strong></p>
@@ -602,16 +607,21 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
 const CONFIG = {
   HER_NAME: 'Mehak',
   HIS_NAME: 'Hridyansh',
-  WHATSAPP_NUMBER: '',            // your number with country code, no + or spaces, e.g. '919876543210'
+  WHATSAPP_NUMBER: '916393973524', // country code + number, no + or spaces
   WHATSAPP_TEXT: 'Hi 🙂 ',
   WISHES: [                       // the little notes that come out of the jar in Chapter 8
+    'Meet me very soon, just you and me 🤍',
+    'One tight hug from you 🤗',
+    'I miss when you used to call me babu 🥺',
+    'Those long late night calls again 📞',
     'A good morning text, sometimes 🌤️',
-    'Your laugh on a random call 📞',
     'You telling me about your day 🌷',
-    'One cup of chai together ☕',
+    'One more photo together, just like 2017 📸',
+    'Sharing a sweet again, your jhooti wali 🍬',
+    'Hearing you laugh at my silly jokes 🙈',
     'A walk with you, whenever you feel like it 🌙',
-    'Honest talks, always 🤍',
     'A small "hi" when you miss me 💌',
+    'Honest talks, always 🤍',
     'You, staying in my life, as anything 🫶'
   ],
   MUSIC_SRC: 'music.mp3',
@@ -1046,13 +1056,17 @@ for (let i = 0; i < 16; i++) {
 }
 /* ---------- jar of little wishes ---------- */
 const jarBtn = $('#jarBtn'), wishEl = $('#wish');
-let wishIdx = Math.floor(rand(0, CONFIG.WISHES.length)), wishShown = false;
+let wishIdx = 0, wishShown = false;
 function pullWish() {
   jarBtn.classList.remove('shake'); void jarBtn.offsetWidth; jarBtn.classList.add('shake');
   wishEl.classList.remove('show');
   setTimeout(() => {
-    wishEl.textContent = CONFIG.WISHES[wishIdx++ % CONFIG.WISHES.length];
+    const w = CONFIG.WISHES[wishIdx++ % CONFIG.WISHES.length];
+    wishEl.textContent = w;
     wishEl.classList.add('show');
+    const send = $('#wishSend');
+    send.href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('I pulled this wish from your jar: "' + w + '" 🫶')}`;
+    if (send.hidden) { send.hidden = false; requestAnimationFrame(() => send.classList.add('show')); }
     const r = jarBtn.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 10, 8, 90);
   }, 280);
 }
