@@ -26,7 +26,7 @@ button{font:inherit}
 /* ---------- background ---------- */
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
   background:radial-gradient(ellipse at 15% 10%,#4a1030 0%,transparent 50%),radial-gradient(ellipse at 85% 85%,#3d0c2f 0%,transparent 55%),linear-gradient(160deg,#16060f,#2a0a1c 45%,#1d0614 100%)}
-#bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.32;mix-blend-mode:screen;animation:bokeh var(--d) ease-in-out infinite alternate}
+#bg i{position:absolute;border-radius:50%;opacity:.3;will-change:transform;animation:bokeh var(--d) ease-in-out infinite alternate}
 @keyframes bokeh{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--mx),var(--my)) scale(1.3)}}
 #ambient{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--rose),var(--hot),var(--gold));z-index:70;box-shadow:0 0 12px rgba(255,77,141,.8)}
@@ -37,10 +37,10 @@ button{font:inherit}
   transition:opacity 1.3s ease,visibility 1.3s}
 #gate.leaving{opacity:0;visibility:hidden}
 .g-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.g-blob{position:absolute;border-radius:50%;filter:blur(55px);opacity:.65;animation:gBlob var(--d) ease-in-out infinite alternate}
-.g-blob.b1{width:360px;height:360px;left:-90px;top:-70px;background:#ffc2d4;--d:14s}
-.g-blob.b2{width:320px;height:320px;right:-80px;bottom:-70px;background:#ffd9b8;--d:17s}
-.g-blob.b3{width:260px;height:260px;right:12%;top:10%;background:#ead0f3;--d:12s}
+.g-blob{position:absolute;border-radius:50%;opacity:.8;will-change:transform;animation:gBlob var(--d) ease-in-out infinite alternate}
+.g-blob.b1{width:560px;height:560px;left:-190px;top:-170px;background:radial-gradient(circle,#ffc2d4 0%,rgba(255,194,212,.5) 35%,rgba(255,194,212,0) 68%);--d:14s}
+.g-blob.b2{width:520px;height:520px;right:-180px;bottom:-170px;background:radial-gradient(circle,#ffd9b8 0%,rgba(255,217,184,.5) 35%,rgba(255,217,184,0) 68%);--d:17s}
+.g-blob.b3{width:440px;height:440px;right:6%;top:2%;background:radial-gradient(circle,#ead0f3 0%,rgba(234,208,243,.5) 35%,rgba(234,208,243,0) 68%);--d:12s}
 @keyframes gBlob{to{transform:translate(40px,30px) scale(1.2)}}
 .g-petal{position:absolute;top:-30px;left:var(--l);width:var(--s);height:calc(var(--s) * .78);border-radius:150% 0 150% 0;opacity:.9;
   background:linear-gradient(135deg,#ffd6e1,#ff9eb8);box-shadow:inset -2px -2px 4px rgba(224,69,111,.25);animation:gPetalFall var(--d) linear var(--del) infinite}
@@ -132,7 +132,9 @@ button{font:inherit}
 #intro{position:fixed;inset:0;z-index:1200;background:#0a0206;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
 #intro.show{opacity:1;visibility:visible}
 #intro.out{opacity:0;visibility:hidden;transition:opacity 1.3s ease,visibility 1.3s}
-#introBg{position:absolute;inset:0;width:100%;height:100%;filter:blur(26px) brightness(.5) saturate(1.4);transform:scale(1.25)}
+#intro{background:radial-gradient(ellipse at center,#3a0d26 0%,#0a0206 75%)}
+#introVid{transform:translateZ(0)}
+@media (orientation:portrait){#introVid{object-fit:cover !important}}
 #introVid{position:relative;width:100%;height:100%;object-fit:contain}
 .intro-tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(58,8,34,.8) 100%),linear-gradient(0deg,rgba(255,77,141,.22),transparent 45%)}
 .intro-frame{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 140px rgba(255,77,141,.5);animation:introBeat 1.15s ease-in-out infinite}
@@ -164,8 +166,8 @@ h2 .script{font-family:var(--script);font-style:normal;font-weight:400;font-size
 .quote{font-family:var(--head);font-style:italic;color:#ffb3cf;font-weight:500}
 .touch-only{font-family:var(--ui);font-size:.85rem;color:var(--muted);margin-top:14px}
 @media (hover:hover){.touch-only{display:none}}
-.reveal{opacity:0;transform:translateY(38px);filter:blur(8px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),filter 1.1s ease;transition-delay:calc(var(--i,0) * 150ms)}
-.reveal.in{opacity:1;transform:none;filter:none}
+.reveal{opacity:0;transform:translate3d(0,34px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 120ms)}
+.reveal.in{opacity:1;transform:none}
 h2.reveal.in{filter:drop-shadow(0 0 18px rgba(255,77,141,.35))}
 
 /* ---------- hero ---------- */
@@ -179,8 +181,8 @@ h2.reveal.in{filter:drop-shadow(0 0 18px rgba(255,77,141,.35))}
 .hero-stickers{position:absolute;inset:0;pointer-events:none}
 .hs{position:absolute;left:var(--x);top:var(--y);font-size:clamp(1.7rem,4.6vw,2.9rem);opacity:0;
   translate:calc(var(--px,0) * var(--depth) * 1px) calc(var(--py,0) * var(--depth) * 1px);
-  transition:opacity 1.2s ease calc(var(--i) * .25s + 3s),translate .35s ease-out;filter:drop-shadow(0 6px 14px rgba(255,77,141,.5))}
-.hs i{display:inline-block;font-style:normal;rotate:var(--r);animation:hsFloat var(--d) ease-in-out infinite}
+  transition:opacity 1.2s ease calc(var(--i) * .25s + 3s),translate .35s ease-out}
+.hs i{display:inline-block;font-style:normal;rotate:var(--r);will-change:transform;filter:drop-shadow(0 6px 14px rgba(255,77,141,.5));animation:hsFloat var(--d) ease-in-out infinite}
 @keyframes hsFloat{50%{transform:translateY(-14px) rotate(8deg)}}
 .entered .hs{opacity:.92}
 .hero-hello{position:relative;font-family:var(--ui);font-weight:600;font-size:.92rem;letter-spacing:.04em;color:#ffd6e5;background:rgba(255,143,184,.12);border:1px solid rgba(255,143,184,.38);padding:9px 18px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 24px -6px rgba(255,77,141,.6);opacity:0;transform:translateY(-12px);transition:opacity 1s ease .3s,transform 1s cubic-bezier(.3,1.5,.5,1) .3s}
@@ -204,8 +206,8 @@ h2.reveal.in{filter:drop-shadow(0 0 18px rgba(255,77,141,.35))}
 
 /* ---------- envelope + letter ---------- */
 .envelope-wrap{display:flex;flex-direction:column;align-items:center}
-.envelope{position:relative;width:min(340px,84vw);aspect-ratio:3/2;margin:30px auto 10px;cursor:pointer;perspective:1200px;filter:drop-shadow(0 0 30px rgba(255,77,141,.35))}
-.env-back{position:absolute;inset:0;border-radius:14px;background:#a8325f}
+.envelope{position:relative;width:min(340px,84vw);aspect-ratio:3/2;margin:30px auto 10px;cursor:pointer;perspective:1200px}
+.env-back{position:absolute;inset:0;border-radius:14px;background:#a8325f;box-shadow:0 0 34px rgba(255,77,141,.4)}
 .env-paper{position:absolute;left:7%;right:7%;top:7%;height:82%;border-radius:8px;background:var(--paper);display:grid;place-items:center;font-family:var(--script);font-size:clamp(1.6rem,6vw,2.1rem);color:#c2185b;z-index:1;transition:transform 1s cubic-bezier(.3,1.25,.5,1) .55s}
 .env-front{position:absolute;inset:0;border-radius:14px;z-index:2;background:linear-gradient(160deg,#e5679a,#b83a6c);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
 .env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;transform-origin:top;background:linear-gradient(180deg,#d9588c,#c2477a);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transition:transform .9s ease,z-index 0s .45s}
@@ -246,7 +248,7 @@ h2.reveal.in{filter:drop-shadow(0 0 18px rgba(255,77,141,.35))}
 
 /* ---------- maybe / diya ---------- */
 #ch4::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,150,70,.14),transparent 55%);pointer-events:none}
-.maybe{font-family:var(--script);font-size:clamp(4.4rem,17vw,7.8rem);line-height:1;color:#ffd9a8;text-shadow:0 0 20px rgba(255,180,90,.7),0 0 55px rgba(255,120,80,.45);animation:glowText 3.2s ease-in-out infinite;margin-bottom:6px}
+.maybe{font-family:var(--script);font-size:clamp(4.4rem,17vw,7.8rem);line-height:1;color:#ffd9a8;text-shadow:0 0 22px rgba(255,180,90,.8),0 0 60px rgba(255,120,80,.5);margin-bottom:6px}
 @keyframes glowText{50%{text-shadow:0 0 30px rgba(255,190,100,.95),0 0 80px rgba(255,120,80,.6)}}
 .diya{position:relative;width:160px;height:150px;margin:6px auto 34px}
 .diya .glow{position:absolute;left:50%;top:0;width:300px;height:300px;margin:-110px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.5),rgba(255,120,80,.14) 40%,transparent 70%);animation:diyaGlow 3s ease-in-out infinite;pointer-events:none}
@@ -263,9 +265,9 @@ h2.reveal.in{filter:drop-shadow(0 0 18px rgba(255,77,141,.35))}
 /* ---------- rain ---------- */
 #ch5{background:linear-gradient(180deg,transparent,rgba(70,22,58,.6) 18%,rgba(70,22,58,.6) 82%,transparent);overflow:hidden}
 .rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.drop{position:absolute;top:-15%;width:2px;height:var(--h);left:var(--l);background:linear-gradient(transparent,rgba(255,200,225,.55));border-radius:2px;animation:dropFall var(--d) linear var(--del) infinite}
-@keyframes dropFall{to{top:110%}}
-.window{position:relative;max-width:660px;width:100%;padding:clamp(26px,6vw,46px) clamp(20px,5vw,40px);border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,182,210,.22);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 0 40px rgba(255,77,141,.06)}
+.drop{position:absolute;top:0;width:2px;height:var(--h);left:var(--l);background:linear-gradient(transparent,rgba(255,200,225,.55));border-radius:2px;will-change:transform;animation:dropFall var(--d) linear var(--del) infinite}
+@keyframes dropFall{from{transform:translate3d(0,-120px,0)}to{transform:translate3d(0,170vh,0)}}
+.window{position:relative;max-width:660px;width:100%;padding:clamp(26px,6vw,46px) clamp(20px,5vw,40px);border-radius:28px;background:linear-gradient(160deg,rgba(84,26,62,.82),rgba(52,14,38,.82));border:1px solid rgba(255,182,210,.22);box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 0 40px rgba(255,77,141,.06)}
 .fog-heart{width:84px;height:76px;margin-bottom:12px;overflow:visible;filter:drop-shadow(0 0 8px rgba(255,143,184,.7))}
 .fog-heart path{fill:none;stroke:rgba(255,214,229,.9);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s ease .5s}
 .window.in .fog-heart path{stroke-dashoffset:0}
@@ -316,7 +318,7 @@ h2.reveal.in{filter:drop-shadow(0 0 18px rgba(255,77,141,.35))}
 
 /* ---------- jar ---------- */
 .jar-wrap{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:96px}
-.jar{position:relative;width:150px;margin:0 auto 8px;cursor:pointer;filter:drop-shadow(0 0 24px rgba(255,77,141,.35));transition:transform .3s}
+.jar{position:relative;width:150px;margin:0 auto 8px;cursor:pointer;transition:transform .3s}
 .jar:hover{transform:scale(1.04)}
 .jar.shake{animation:jarShake .5s ease}
 @keyframes jarShake{20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
@@ -329,7 +331,7 @@ h2.reveal.in{filter:drop-shadow(0 0 18px rgba(255,77,141,.35))}
 .hint{font-family:var(--ui);font-size:.85rem;color:var(--muted);margin:6px 0 26px}
 .jar-lid{width:104px;height:20px;margin:0 auto;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#f6d7a7,#c89155)}
 .jar-neck{width:94px;height:12px;margin:0 auto;background:rgba(255,255,255,.12);border-left:2px solid rgba(255,214,229,.75);border-right:2px solid rgba(255,214,229,.75)}
-.jar-body{position:relative;height:180px;border-radius:34px 34px 46px 46px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:2px solid rgba(255,214,229,.75);box-shadow:inset 0 0 34px rgba(255,77,141,.3)}
+.jar-body{position:relative;height:180px;border-radius:34px 34px 46px 46px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:2px solid rgba(255,214,229,.75);box-shadow:inset 0 0 34px rgba(255,77,141,.3),0 0 30px rgba(255,77,141,.35)}
 .jar-body::after{content:'';position:absolute;left:16px;top:16px;width:12px;height:110px;border-radius:10px;background:rgba(255,255,255,.22)}
 .jstar{position:absolute;color:#f3c98b;font-size:var(--s);text-shadow:0 0 10px rgba(255,200,100,.95);animation:floatStar var(--d) ease-in-out var(--del) infinite alternate}
 @keyframes floatStar{from{transform:translateY(0) scale(.85);opacity:.55}to{transform:translateY(-14px) scale(1.15);opacity:1}}
@@ -407,7 +409,6 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
 
 <!-- ============ VIDEO INTRO ============ -->
 <div id="intro" aria-hidden="true">
-  <canvas id="introBg"></canvas>
   <video id="introVid" muted playsinline preload="auto"></video>
   <div class="intro-tint"></div>
   <div class="intro-frame"></div>
@@ -588,7 +589,6 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
 </main>
 <footer>made with ❤ only for <span class="her">Mehak</span></footer>
 
-<div id="nowPlaying" aria-live="polite"><span class="vinyl" aria-hidden="true"></span><span><span id="npLabel">now playing for you</span><b id="npTitle">Maine Khud Ko</b></span></div>
 <button id="musicBtn" hidden aria-label="Pause music"><span class="mi">🎵</span></button>
 <audio id="song" preload="auto"></audio>
 
@@ -639,6 +639,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(hover: none)').matches;
 const small = innerWidth < 700;
 const HEARTS = ['💗', '💖', '💕', '❤️', '💘', '🌸', '✨'];
+let introPlaying = false;   // background animations pause while the intro video plays
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 scrollTo(0, 0);
@@ -676,7 +677,7 @@ $('#heroMascot').innerHTML = mascotSVG('mg2');
 const bg = $('#bg');
 ['#ff4d8d', '#c2185b', '#8e24aa', '#ff8fb8', '#f3c98b', '#a3124a'].forEach(c => {
   const b = document.createElement('i'), s = rand(180, 380);
-  b.style.cssText = `width:${s}px;height:${s}px;left:${rand(-10, 85)}%;top:${rand(-10, 85)}%;background:${c};--d:${rand(12, 22)}s;--mx:${rand(-90, 90)}px;--my:${rand(-90, 90)}px`;
+  b.style.cssText = `width:${s * 1.6}px;height:${s * 1.6}px;left:${rand(-15, 80)}%;top:${rand(-15, 80)}%;background:radial-gradient(circle,${c} 0%,${c}88 28%,transparent 68%);--d:${rand(12, 22)}s;--mx:${rand(-90, 90)}px;--my:${rand(-90, 90)}px`;
   bg.appendChild(b);
 });
 
@@ -718,9 +719,12 @@ function drawHeart(ctx, x, y, s) {
 }
 (function ambient() {
   const c = $('#ambient'), ctx = c.getContext('2d'); let W, H;
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-  size(); addEventListener('resize', size);
-  const f = reduced ? .3 : small ? .55 : 1, sp = reduced ? .4 : 1, parts = [];
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  size();
+  // phones fire resize when the address bar hides on scroll; only redo the canvas on a real size change
+  let lastW = innerWidth, lastH = innerHeight;
+  addEventListener('resize', () => { if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 150) { lastW = innerWidth; lastH = innerHeight; size(); } });
+  const f = reduced ? .3 : small ? .45 : .85, sp = reduced ? .4 : 1, parts = [];
   const reset = (p, init) => {
     if (p.t === 'h') Object.assign(p, { x: rand(0, W), y: init ? rand(0, H) : H + 30, vy: -rand(.25, .7), s: rand(8, 18), a: rand(.15, .4), ph: rand(0, 6.3), col: pick(['255,77,141', '255,143,184', '255,194,217']) });
     else if (p.t === 'p') Object.assign(p, { x: rand(0, W), y: init ? rand(0, H) : -30, vy: rand(.45, 1.05), s: rand(7, 13), rot: rand(0, 6.3), vr: rand(-.02, .02), ph: rand(0, 6.3), a: rand(.3, .6), col: pick(['255,143,184', '230,90,140', '255,194,217']) });
@@ -729,7 +733,7 @@ function drawHeart(ctx, x, y, s) {
   [['h', 18], ['p', 14], ['s', 30]].forEach(([t, n]) => { for (let i = 0; i < Math.round(n * f); i++) { const p = { t }; reset(p, true); parts.push(p); } });
   function frame() {
     requestAnimationFrame(frame);
-    if (document.hidden) return;
+    if (document.hidden || introPlaying) return;
     ctx.clearRect(0, 0, W, H);
     for (const p of parts) {
       if (p.t === 'h') {
@@ -761,13 +765,7 @@ const seekStart = () => { try { song.currentTime = CONFIG.MUSIC_START; } catch (
 let firstPlay = true;
 song.addEventListener('playing', () => { if (firstPlay) { firstPlay = false; if (song.currentTime < CONFIG.MUSIC_START - 2) seekStart(); } });
 song.addEventListener('ended', () => { seekStart(); song.play().catch(() => {}); });
-$('#npTitle').textContent = CONFIG.SONG_TITLE;
-let npShown = false;
-function showNowPlaying() {
-  if (npShown) return; npShown = true;
-  const np = $('#nowPlaying'); np.classList.add('show');
-  setTimeout(() => np.classList.remove('show'), 6000);
-}
+function showNowPlaying() {}   // no song title is shown on the site
 song.addEventListener('playing', () => { if (entered && introDone) showNowPlaying(); });
 /* unlock audio on her very first touch of the popup, so the song is ready the moment she says yes */
 let primed = false;
@@ -886,14 +884,17 @@ yes.addEventListener('click', () => {
   setTimeout(() => burst(cx, cy, 24, 200), 260);
   $('#loveFlash').classList.add('go');
   setTimeout(() => { gate.classList.add('leaving'); no.classList.add('bye'); }, 500);
-  setTimeout(() => { gate.remove(); no.remove(); }, 2100);
+  setTimeout(() => { gate.remove(); no.remove(); }, 1300);   // the video fully covers it by then, so stop drawing it
   playIntro();
 });
 
 /* ---------- video intro (plays VIDEO_START to VIDEO_END, song plays over it) ---------- */
-const intro = $('#intro'), vid = $('#introVid'), ibg = $('#introBg'), ictx = ibg.getContext('2d');
-ibg.width = 48; ibg.height = 27;
-if (CONFIG.VIDEO_SRC) vid.src = CONFIG.VIDEO_SRC;
+const intro = $('#intro'), vid = $('#introVid');
+if (CONFIG.VIDEO_SRC) {
+  vid.src = CONFIG.VIDEO_SRC;
+  // jump to the start frame in advance, so it plays instantly and smoothly when she says yes
+  vid.addEventListener('loadedmetadata', () => { if (!entered) { try { vid.currentTime = CONFIG.VIDEO_START; } catch (e) {} } }, { once: true });
+}
 $('#introLyric').textContent = CONFIG.INTRO_LYRIC;
 let introDone = false, introSpawner = null;
 function openSite() {
@@ -903,6 +904,7 @@ function openSite() {
 }
 function finishIntro() {
   if (introDone) return; introDone = true;
+  introPlaying = false;
   clearInterval(introSpawner);
   intro.classList.add('out');
   setTimeout(() => { vid.pause(); intro.remove(); }, 1400);
@@ -910,8 +912,9 @@ function finishIntro() {
 }
 function playIntro() {
   if (!CONFIG.VIDEO_SRC) { introDone = true; intro.remove(); setTimeout(openSite, 400); return; }
+  introPlaying = true;
   const seek = () => { try { vid.currentTime = CONFIG.VIDEO_START; } catch (e) {} };
-  seek();
+  if (Math.abs(vid.currentTime - CONFIG.VIDEO_START) > .3) seek();   // already waiting at 0:06 if it loaded in time
   if (vid.readyState < 1) vid.addEventListener('loadedmetadata', seek, { once: true });
   const p = vid.play();
   if (p && p.catch) p.catch(finishIntro);
@@ -920,14 +923,13 @@ function playIntro() {
   vid.addEventListener('playing', () => setTimeout(finishIntro, (CONFIG.VIDEO_END - CONFIG.VIDEO_START) * 1000 + 1500), { once: true });
   setTimeout(finishIntro, (CONFIG.VIDEO_END - CONFIG.VIDEO_START) * 1000 + 7000);
   introSpawner = setInterval(() => {
-    spawnFx({ x: rand(0, innerWidth), y: innerHeight + 20, dx: rand(-50, 50), dy: -rand(innerHeight * .5, innerHeight * .95), size: rand(16, 34), dur: rand(2600, 4200), rot: rand(-40, 40), char: pick(HEARTS) });
-  }, small ? 260 : 170);
-  (function loop() {
-    if (introDone) return;
-    if (vid.readyState >= 2) ictx.drawImage(vid, 0, 0, 48, 27);
-    if (!vid.paused && vid.currentTime >= CONFIG.VIDEO_END) { finishIntro(); return; }
-    requestAnimationFrame(loop);
-  })();
+    spawnFx({ x: rand(0, innerWidth), y: innerHeight + 20, dx: rand(-50, 50), dy: -rand(innerHeight * .5, innerHeight * .95), size: rand(16, 30), dur: rand(2600, 4000), rot: rand(-40, 40), char: pick(HEARTS) });
+  }, small ? 520 : 380);
+  // end exactly at VIDEO_END: check every decoded frame where supported, without redrawing anything
+  if ('requestVideoFrameCallback' in vid) {
+    const onFrame = (now, meta) => { if (introDone) return; if (meta.mediaTime >= CONFIG.VIDEO_END) finishIntro(); else vid.requestVideoFrameCallback(onFrame); };
+    vid.requestVideoFrameCallback(onFrame);
+  }
 }
 vid.addEventListener('ended', finishIntro);
 vid.addEventListener('timeupdate', () => { if (entered && vid.currentTime >= CONFIG.VIDEO_END - .15) finishIntro(); });
@@ -1059,11 +1061,11 @@ $$('.card').forEach(c => c.addEventListener('click', () => { if (isTouch) c.clas
 /* ---------- particle heart ---------- */
 (function beatingHeart() {
   const stage = $('#heartStage'), c = $('#heartCanvas'), ctx = c.getContext('2d'), st = track(c); let W, H;
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5), r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   size(); addEventListener('resize', size);
   const cols = ['#ff4d8d', '#ff8fb8', '#ffc2d9', '#f3c98b', '#ffffff', '#ff6fa3'];
   const pts = [];
-  for (let i = 0; i < (small ? 320 : 520); i++) {
+  for (let i = 0; i < (small ? 240 : 460); i++) {
     const t = rand(0, Math.PI * 2), k = Math.random() < .6 ? rand(.94, 1.02) : Math.sqrt(Math.random());
     pts.push({ x: 16 * Math.sin(t) ** 3 * k, y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * k, ox: 0, oy: 0, vx: 0, vy: 0, r: rand(1, 2.7), c: pick(cols), tw: rand(0, 6.3) });
   }
@@ -1093,7 +1095,7 @@ $$('.card').forEach(c => c.addEventListener('click', () => { if (isTouch) c.clas
 /* ---------- constellation heart ---------- */
 (function constellation() {
   const c = $('#constCanvas'), ctx = c.getContext('2d'), st = track(c); let W, H, start = null;
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5), r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   size(); addEventListener('resize', size);
   const N = 24, DUR = reduced ? 300 : 5200;
   const pts = [...Array(N)].map((_, i) => { const t = i / N * Math.PI * 2; return { x: 16 * Math.sin(t) ** 3, y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)), tw: rand(0, 6.3) }; });
