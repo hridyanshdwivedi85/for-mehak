@@ -164,8 +164,12 @@ h2 .script{font-family:var(--script);font-style:normal;font-weight:400;font-size
 .prose p{margin-bottom:1.15em}
 .prose strong{color:var(--rose);font-weight:600}
 .quote{font-family:var(--head);font-style:italic;color:#ffb3cf;font-weight:500}
-.touch-only{font-family:var(--ui);font-size:.85rem;color:var(--muted);margin-top:14px}
-@media (hover:hover){.touch-only{display:none}}
+.tap-note{display:inline-flex;align-items:center;gap:8px;font-family:var(--ui);font-size:.86rem;font-weight:600;color:#ffd6e5;line-height:1.3;
+  background:rgba(255,77,141,.15);border:1px solid rgba(255,143,184,.5);padding:8px 16px;border-radius:999px;box-shadow:0 0 20px -6px rgba(255,77,141,.75);margin:16px auto 0}
+.tap-note::before{content:'👆';display:inline-block;font-size:1.05rem;animation:tapBob 1.1s ease-in-out infinite}
+@keyframes tapBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.12)}}
+.tap-note.reveal.in{animation:notePulse 2.4s ease-in-out 1s infinite}
+@keyframes notePulse{50%{box-shadow:0 0 28px -2px rgba(255,77,141,.95)}}
 .reveal{opacity:0;transform:translate3d(0,34px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 120ms)}
 .reveal.in{opacity:1;transform:none}
 h2.reveal.in{filter:drop-shadow(0 0 18px rgba(255,77,141,.35))}
@@ -440,7 +444,7 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
     <p class="hero-sub"><span id="typeHero"></span></p>
     <div class="hero-mascot" id="heroMascotWrap">
       <span class="hm-heart" id="heroMascot"></span>
-      <span class="hm-bubble" id="heroBubble">I made this just for you 🥹</span>
+      <span class="hm-bubble" id="heroBubble">I made this just for you 🥹 <small style="opacity:.7">(tap me)</small></span>
     </div>
     <a href="#ch1" class="scroll-hint"><span>❤</span>scroll down, there's more 🥺</a>
   </section>
@@ -457,7 +461,7 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
         <div class="env-flap"></div>
         <button class="seal" id="seal" aria-label="Open the letter">❤</button>
       </div>
-      <p class="env-hint">tap the seal, it's for you 💌</p>
+      <p class="tap-note">tap the heart seal to open my letter 💌</p>
     </div>
     <article class="letter" id="letter" hidden>
       <div class="prose stagger">
@@ -487,7 +491,7 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
       <div class="card reveal" style="--i:1"><div class="card-inner"><div class="face front"><span class="ico">✨</span><h3>Never small again</h3></div><div class="face back">You are rare exactly as you are. I'll never let you feel less.</div></div></div>
       <div class="card reveal" style="--i:2"><div class="card-inner"><div class="face front"><span class="ico">🫶</span><h3>Always by your side</h3></div><div class="face back">As a friend, or as something more. However you want me.</div></div></div>
     </div>
-    <p class="touch-only reveal">tap the cards 💗</p>
+    <p class="tap-note reveal">tap a card to flip it and read my promise 💗</p>
   </section>
 
   <!-- ============ CHAPTER 3 ============ -->
@@ -495,7 +499,7 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
     <p class="chapter-tag reveal">Chapter Three · 💗</p>
     <h2 class="reveal">What You Mean To Me</h2>
     <div class="heart-stage reveal" id="heartStage"><canvas id="heartCanvas"></canvas></div>
-    <p class="touch-only reveal" style="margin:0 0 26px">tap the heart… it only beats for you</p>
+    <p class="tap-note reveal" style="margin:0 auto 26px">tap the heart, it only beats for you 💓</p>
     <div class="prose stagger">
       <p>You mean so much to me, <span class="her">Mehak</span>. More than words can carry, more than I know how to say without my heart getting heavy.</p>
       <p>I can't deny it, and I won't pretend. <strong>I have feelings for you.</strong> They're real, and I think a part of me will always feel this way.</p>
@@ -540,6 +544,7 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
       <p>I always believed we could be so good together. We just need a little faith in each other.</p>
     </div>
     <div class="polaroids" id="polaroids"></div>
+    <p class="tap-note reveal">tap a photo to open our moment 📸</p>
   </section>
 
   <!-- ============ CHAPTER 7 ============ -->
@@ -565,7 +570,7 @@ footer{position:relative;z-index:1;text-align:center;padding:30px 16px 90px;font
       <div class="wish" id="wish" aria-live="polite"></div>
       <div class="jar" id="jarBtn" role="button" tabindex="0" aria-label="Pull out a little wish"><div class="jar-lid"></div><div class="jar-neck"></div><div class="jar-body" id="jar"><span class="jar-label">little wishes</span></div></div>
     </div>
-    <p class="hint reveal">tap the jar, pull out a little wish ✨</p>
+    <p class="tap-note reveal" style="margin:6px auto 26px">tap the jar to pull out a little wish ✨</p>
     <div class="prose stagger">
       <p>I'm not asking you to love me back. I'm not asking for promises, or labels, or forever.</p>
       <p>I'm only asking for the small things. A little of your time, your laugh on a random call, your "what are you doing" texts. <strong>Just you, still being around.</strong></p>
@@ -762,8 +767,17 @@ function drawHeart(ctx, x, y, s) {
 const song = $('#song'), mbtn = $('#musicBtn');
 song.src = CONFIG.MUSIC_SRC;
 const seekStart = () => { try { song.currentTime = CONFIG.MUSIC_START; } catch (e) {} };
-let firstPlay = true;
-song.addEventListener('playing', () => { if (firstPlay) { firstPlay = false; if (song.currentTime < CONFIG.MUSIC_START - 2) seekStart(); } });
+/* make sure the song really starts at MUSIC_START on every device: it stays muted until it is there */
+let songAligned = false, alignTimer = null;
+function alignSong() {
+  if (songAligned || !entered) return;
+  const t = song.currentTime;
+  if (t >= CONFIG.MUSIC_START - 1 && t < CONFIG.MUSIC_START + 20) {
+    songAligned = true; clearTimeout(alignTimer); song.muted = false; return;
+  }
+  seekStart();
+}
+['timeupdate', 'seeked', 'playing', 'loadedmetadata', 'canplay'].forEach(ev => song.addEventListener(ev, alignSong));
 song.addEventListener('ended', () => { seekStart(); song.play().catch(() => {}); });
 function showNowPlaying() {}   // no song title is shown on the site
 song.addEventListener('playing', () => { if (entered && introDone) showNowPlaying(); });
@@ -773,8 +787,8 @@ function primeAudio() {
   if (primed || entered) return; primed = true;
   song.muted = true;
   let p; try { p = song.play(); } catch (e) {}
-  const done = () => { if (!entered) { song.pause(); try { song.currentTime = CONFIG.MUSIC_START; } catch (e) {} } song.muted = false; };
-  if (p && p.then) p.then(done).catch(() => { song.muted = false; }); else done();
+  const done = () => { if (!entered) { song.pause(); try { song.currentTime = CONFIG.MUSIC_START; } catch (e) {} song.muted = false; } };
+  if (p && p.then) p.then(done).catch(() => { if (!entered) song.muted = false; }); else done();
 }
 function setMusicUI(on) { mbtn.classList.toggle('playing', on); mbtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); $('.mi', mbtn).textContent = on ? '🎵' : '🔇'; }
 song.addEventListener('play', () => setMusicUI(true));
@@ -791,10 +805,13 @@ function unlockSong() {
 function startSong() {
   mbtn.hidden = false;
   song.volume = .2;
+  const atStart = Math.abs(song.currentTime - CONFIG.MUSIC_START) < 1;
+  if (!atStart) song.muted = true;                 // silent until it reaches 1:55, so she never hears the beginning
   let p;
   try { p = song.play(); } catch (e) {}           // called directly inside the "I love you" tap, so browsers allow it
-  seekStart();
+  if (!atStart) seekStart();
   if (song.readyState < 1) song.addEventListener('loadedmetadata', seekStart, { once: true });
+  alignTimer = setTimeout(() => { if (!songAligned) { seekStart(); songAligned = true; song.muted = false; } }, 3000);
   const blocked = () => {                          // if a browser still blocks it, start on her very next tap
     setMusicUI(false); mbtn.classList.add('nudge');
     UNLOCK_EVENTS.forEach(ev => addEventListener(ev, unlockSong, { capture: true }));
@@ -883,8 +900,7 @@ yes.addEventListener('click', () => {
   burst(cx, cy, small ? 34 : 54, small ? 220 : 340);
   setTimeout(() => burst(cx, cy, 24, 200), 260);
   $('#loveFlash').classList.add('go');
-  setTimeout(() => { gate.classList.add('leaving'); no.classList.add('bye'); }, 500);
-  setTimeout(() => { gate.remove(); no.remove(); }, 1300);   // the video fully covers it by then, so stop drawing it
+  setTimeout(() => no.classList.add('bye'), 500);
   playIntro();
 });
 
@@ -906,19 +922,30 @@ function finishIntro() {
   if (introDone) return; introDone = true;
   introPlaying = false;
   clearInterval(introSpawner);
+  if (gate.isConnected) { gate.classList.add('leaving'); setTimeout(() => { if (gate.isConnected) gate.remove(); if (no.isConnected) no.remove(); }, 1300); }
   intro.classList.add('out');
   setTimeout(() => { vid.pause(); intro.remove(); }, 1400);
   setTimeout(openSite, 350);
 }
 function playIntro() {
-  if (!CONFIG.VIDEO_SRC) { introDone = true; intro.remove(); setTimeout(openSite, 400); return; }
+  if (!CONFIG.VIDEO_SRC) { intro.remove(); finishIntro(); return; }
   introPlaying = true;
   const seek = () => { try { vid.currentTime = CONFIG.VIDEO_START; } catch (e) {} };
   if (Math.abs(vid.currentTime - CONFIG.VIDEO_START) > .3) seek();   // already waiting at 0:06 if it loaded in time
   if (vid.readyState < 1) vid.addEventListener('loadedmetadata', seek, { once: true });
   const p = vid.play();
   if (p && p.catch) p.catch(finishIntro);
-  setTimeout(() => intro.classList.add('show'), 350);
+  // reveal the video only once it is really at VIDEO_START (phones can ignore the first jump), then drop the popup underneath
+  let shown = false;
+  const reveal = () => {
+    if (shown) return; shown = true;
+    intro.classList.add('show'); gate.classList.add('leaving');
+    setTimeout(() => { if (gate.isConnected) gate.remove(); if (no.isConnected) no.remove(); }, 1000);
+  };
+  const tryReveal = () => { if (vid.currentTime >= CONFIG.VIDEO_START - .3) setTimeout(reveal, 150); else seek(); };
+  vid.addEventListener('timeupdate', tryReveal);
+  vid.addEventListener('seeked', tryReveal);
+  setTimeout(() => { if (!shown) { seek(); reveal(); } }, 1600);
   setTimeout(() => $('#introLyric').classList.add('show'), 1100);
   vid.addEventListener('playing', () => setTimeout(finishIntro, (CONFIG.VIDEO_END - CONFIG.VIDEO_START) * 1000 + 1500), { once: true });
   setTimeout(finishIntro, (CONFIG.VIDEO_END - CONFIG.VIDEO_START) * 1000 + 7000);
@@ -932,6 +959,7 @@ function playIntro() {
   }
 }
 vid.addEventListener('ended', finishIntro);
+vid.addEventListener('playing', () => { if (entered && !introDone && vid.currentTime < CONFIG.VIDEO_START - .5) { try { vid.currentTime = CONFIG.VIDEO_START; } catch (e) {} } });
 vid.addEventListener('timeupdate', () => { if (entered && vid.currentTime >= CONFIG.VIDEO_END - .15) finishIntro(); });
 vid.addEventListener('error', () => { if (CONFIG.VIDEO_SRC && document.body.classList.contains('locked') && entered) finishIntro(); });
 
@@ -1056,7 +1084,7 @@ env.addEventListener('click', () => {
 });
 
 /* ---------- promise cards ---------- */
-$$('.card').forEach(c => c.addEventListener('click', () => { if (isTouch) c.classList.toggle('flipped'); }));
+$$('.card').forEach(c => c.addEventListener('click', () => c.classList.toggle('flipped')));
 
 /* ---------- particle heart ---------- */
 (function beatingHeart() {
