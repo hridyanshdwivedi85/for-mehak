@@ -628,9 +628,10 @@ const CONFIG = {
   MUSIC_START: 115,               // 1:55
   SONG_TITLE: 'Maine Khud Ko',
   SONG_FROM: 'Ragini MMS 2',
-  VIDEO_SRC: 'intro.mp4',         // set to '' to skip the video intro
-  VIDEO_START: 6,                 // video plays from 0:06
-  VIDEO_END: 11,                  // ...until 0:11, then the website opens
+  VIDEO_SRC: 'intro.mp4',               // already cut to the original 0:06 to 0:11 (set to '' to skip the intro)
+  VIDEO_SRC_MOBILE: 'intro-mobile.mp4', // the same clip made for tall phone screens, no black bars
+  VIDEO_START: 0,                       // the clip files already begin at the original 0:06
+  VIDEO_END: 5,                         // 5 seconds later (original 0:11) the website opens
   INTRO_LYRIC: 'tune chhua toh main dhadakne laga… ❤',
   PHOTOS: [                       // files live in the "photos" folder; pos = which part of a tall photo to show
     { src: 'photos/5-us.jpg',        date: '2017', caption: 'Our very first photo together', note: 'The first time we ever clicked a picture together. This is where it all began.', sticker: 'us 💞', ratio: '1179/980' },
@@ -917,7 +918,8 @@ yes.addEventListener('click', () => {
 /* ---------- video intro (plays VIDEO_START to VIDEO_END, song plays over it) ---------- */
 const intro = $('#intro'), vid = $('#introVid');
 if (CONFIG.VIDEO_SRC) {
-  vid.src = CONFIG.VIDEO_SRC;
+  const tall = matchMedia('(orientation: portrait)').matches;
+  vid.src = tall && CONFIG.VIDEO_SRC_MOBILE ? CONFIG.VIDEO_SRC_MOBILE : CONFIG.VIDEO_SRC;
   // jump to the start frame in advance, so it plays instantly and smoothly when she says yes
   vid.addEventListener('loadedmetadata', () => { if (!entered) { try { vid.currentTime = CONFIG.VIDEO_START; } catch (e) {} } }, { once: true });
 }
